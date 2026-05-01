@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Complaint | CompReg</title>
+    <meta name="description" content="Register a new complaint by providing your details.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">CompReg</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="add-complaint.html" class="active">Add Complaint</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-wrapper">
+            <header class="page-header">
+                <h1>Register a Complaint</h1>
+                <p>Please fill out the form below to submit your issue.</p>
+            </header>
+
+            <form id="complaint-form" onsubmit="saveComplaint(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe" autocomplete="name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" required placeholder="New York"
+                            autocomplete="address-level2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" name="mobile" required placeholder="+1 (555) 000-0000"
+                            autocomplete="tel">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaint">Complaint Description</label>
+                    <textarea id="complaint" name="complaint" rows="5" required
+                        placeholder="Describe your issue in detail..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="generate-btn">Continue</button>
+            </form>
+
+            <div id="gemini-section" class="hidden" style="margin-top: 2rem;">
+                <div class="form-group">
+                    <label id="gemini-question-label" for="gemini-answer">Follow-up Question</label>
+                    <p id="gemini-question-text" class="question-text"
+                        style="margin-bottom: 1rem; font-weight: 500; color: var(--text-color);">Generating question...
+                    </p>
+                    <input type="text" id="gemini-answer" name="gemini-answer" placeholder="Your answer here..."
+                        class="hidden">
+                </div>
+                <button type="button" id="final-submit-btn" class="btn btn-primary btn-block hidden"
+                    onclick="submitFinalComplaint()">Submit Complaint</button>
+            </div>
+
+            <div id="success-message" class="success-message hidden">
+                <svg class="success-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <h3>Complaint Submitted Successfully!</h3>
+                <p>Redirecting to home page...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Complaint Registration Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

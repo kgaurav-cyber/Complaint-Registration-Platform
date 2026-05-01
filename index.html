@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints | Home</title>
+    <meta name="description" content="View recent complaints registered by users.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">CompReg</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="add-complaint.html">Add Complaint</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>Recent Complaints</h1>
+            <p>View the list of all registered complaints.</p>
+        </header>
+
+        <div id="complaints-container" class="complaints-grid">
+            <!-- Complaints will be rendered here by JavaScript -->
+        </div>
+        
+        <div id="empty-state" class="empty-state hidden">
+            <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <h2>No complaints found</h2>
+            <p>Be the first to register a complaint.</p>
+            <a href="add-complaint.html" class="btn btn-primary">Add New Complaint</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Complaint Registration Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Call loadComplaints when the page loads
+        document.addEventListener('DOMContentLoaded', loadComplaints);
+    </script>
+</body>
+</html>
